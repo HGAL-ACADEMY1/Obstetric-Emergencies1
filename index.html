@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obstetric Emergencies - HGAL Academy</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS (for layout utilities) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* --- Design Theme & Color Palette --- */
+        :root {
+            --bg-dark: #121212;
+            --bg-gradient-start: #1a1a1a;
+            --bg-gradient-end: #0f0f0f;
+            --text-primary: #e0e0e0;
+            --text-accent: #81c784; /* Soft Green for emphasis */
+            --text-warning: #e57373; /* Soft Red for warnings */
+            --highlight: #64b5f6; /* Soft Blue for definitions */
+            --vip-gold: #ffd700;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(to bottom, var(--bg-gradient-start), var(--bg-gradient-end));
+            color: var(--text-primary);
+            font-family: 'Merriweather', serif; /* Requested Font */
+            font-size: 26px; /* Requested Size */
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Scroll Progress Bar --- */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 100;
+        }
+
+        #progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50, #81c784);
+            width: 0%;
+            transition: width 0.1s ease-out;
+        }
+
+        /* --- Layout --- */
+        .lecture-container {
+            max-width: 800px; /* WhatsApp chat width feel */
+            margin: 0 auto;
+            padding: 40px 20px 100px 20px;
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 50px;
+            padding-top: 20px;
+        }
+
+        .logo-img {
+            width: 100%;
+            max-width: 350px; /* Large visible logo */
+            height: auto;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.1));
+        }
+
+        /* --- Text Animation (Pop/Fade Effect) --- */
+        .chat-bubble {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            margin-bottom: 30px; /* Spacing between thoughts */
+        }
+
+        .chat-bubble.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Typography Details --- */
+        strong {
+            color: white;
+            font-weight: 900;
+        }
+
+        .highlight-term {
+            color: var(--highlight);
+            font-weight: 700;
+        }
+
+        .highlight-warn {
+            color: var(--text-warning);
+        }
+
+        .highlight-note {
+            color: var(--text-accent);
+        }
+        
+        ul {
+            list-style-type: none; /* Custom bullets inside content */
+            padding-left: 0;
+        }
+
+        /* --- VIP Section & Button --- */
+        .vip-container {
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 40px;
+            text-align: center;
+        }
+
+        .vip-btn {
+            background: linear-gradient(45deg, #ff6f00, #ffca28);
+            color: #000;
+            font-weight: 900;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            font-size: 22px;
+            box-shadow: 0 4px 15px rgba(255, 160, 0, 0.4);
+            transition: transform 0.2s;
+            animation: pulse-animation 2s infinite;
+        }
+
+        .vip-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 160, 0, 0.6);
+        }
+
+        @keyframes pulse-animation {
+            0% { box-shadow: 0 0 0 0 rgba(255, 160, 0, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 160, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 160, 0, 0); }
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 600px) {
+            body { font-size: 20px; } /* Slightly smaller on mobile but still big */
+            .lecture-container { padding: 20px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress -->
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <main class="lecture-container">
+        
+        <!-- Branding -->
+        <div class="logo-container">
+            <img src="https://i.imgur.com/eP0BFrd.png" alt="HGAL Academy Logo" class="logo-img">
+        </div>
+
+        <!-- Lecture Content -->
+        <div id="content-flow">
+            
+            <div class="chat-bubble">
+                Welcome to this lecture! 👋 Right now, we shall look into a very critical topic in midwifery: <strong>Obstetric Emergencies (Part 1).</strong> Specifically, we are going to explore bleeding in early pregnancy.
+            </div>
+
+            <div class="chat-bubble">
+                Let's start with the basics. 🧐
+            </div>
+
+            <div class="chat-bubble">
+                <span class="highlight-term">Bleeding in Early Pregnancy</span> is defined as bleeding from the genital tract <em>before the 24th week</em> of pregnancy.
+            </div>
+
+            <div class="chat-bubble">
+                Did you know that approximately <strong>20% of pregnant women</strong> experience some bleeding during the first trimester? 📊 However, make no mistake: <strong>vaginal bleeding in pregnancy is abnormal.</strong> 🚫
+            </div>
+
+            <div class="chat-bubble">
+                As a midwife, any report of bleeding should be viewed seriously. When a patient presents with this, you must immediately establish three things:
+                <br>1. The volume of blood loss 🩸
+                <br>2. The colour of the blood
+                <br>3. Whether it is associated with pain or not.
+            </div>
+
+            <div class="chat-bubble">
+                So, what causes this bleeding? Let's list the main culprits:
+                <br>🔹 Abortion
+                <br>🔹 Implantation bleeding
+                <br>🔹 Cervical lesions (like erosion, mucous polyps, or carcinoma of the cervix)
+                <br>🔹 Hydatidiform mole
+                <br>🔹 Ectopic Pregnancy
+            </div>
+
+            <div class="chat-bubble">
+                Okay, let’s now dive into the first and most common cause: <span class="highlight-term">Abortion</span>.
+            </div>
+
+            <div class="chat-bubble">
+                According to the World Health Organization (WHO), abortion is the bleeding or expulsion of the fetus <strong>before the 24th week of gestation</strong> (viability) or when the fetus weighs <strong>less than 500g</strong>. ⚖️
+            </div>
+
+            <div class="chat-bubble">
+                Abortion isn't always intentional. It can be <strong>Spontaneous</strong> (happens naturally) or <strong>Induced</strong> (brought on medically or criminally).
+            </div>
+
+            <div class="chat-bubble">
+                Here is a startling fact: <strong>15% of all pregnancies abort spontaneously.</strong> 📉
+            </div>
+
+            <div class="chat-bubble">
+                The peak period for this is between <strong>6 to 10 weeks</strong>. Why then? 🤔 It is often connected to low progesterone secretion. About 65% of abortions occur in this specific window, and 80% happen within the first trimester.
+            </div>
+
+            <div class="chat-bubble">
+                <span class="highlight-warn">Warning:</span> Bleeding in the 2nd and 3rd trimesters carries a much greater risk to both mother and child because, by that time, the placenta is firmly attached.
+            </div>
+
+            <div class="chat-bubble">
+                Now that we understand what it is, let’s talk about the <strong>Causes of Abortion</strong>. We categorize them into Fetal, Maternal, Local, and Social causes.
+            </div>
+
+            <div class="chat-bubble">
+                👶 <strong>Fetal Causes:</strong> In about 60% of cases, the cause is chromosomal abnormalities of the conceptus. Other fetal causes include mal-development and defective implantation.
+            </div>
+
+            <div class="chat-bubble">
+                👩 <strong>Maternal Causes:</strong> These include infections (like acute fevers, rubella, syphilis), chronic nephritis, thyroid dysfunction, and environmental factors (drugs, cigarettes 🚬, alcohol 🍷).
+            </div>
+
+            <div class="chat-bubble">
+                Other maternal factors include ABO incompatibility, high blood lead levels, diabetes, hormonal imbalance, high parity, and even environmental stress.
+            </div>
+
+            <div class="chat-bubble">
+                🏥 <strong>Local Causes:</strong> These are issues specifically within the reproductive system, such as a retroverted or bicornuate uterus, cervical incompetence, trauma, fibroid tumors, or conditions interfering with the embedding and nutrition of the ovum (like anemia).
+            </div>
+
+            <div class="chat-bubble">
+                🏘️ <strong>Social Causes:</strong> These include teenage pregnancy, unmet needs, failed family planning, and conception resulting from rape.
+            </div>
+
+            <div class="chat-bubble">
+                Next, we’ll look at the <strong>Types of Abortion</strong>. 📋 There are several clinical classifications you need to know:
+                <br>1. Threatened
+                <br>2. Inevitable
+                <br>3. Incomplete
+                <br>4. Complete
+                <br>5. Missed
+                <br>6. Habitual
+                <br>7. Septic
+            </div>
+
+            <div class="chat-bubble">
+                Let's break these down one by one, starting with <span class="highlight-term">Threatened Abortion</span>.
+            </div>
+
+            <div class="chat-bubble">
+                This is vaginal bleeding during the first 20 weeks of pregnancy. It might be associated with uterine contractions, or it might not.
+            </div>
+
+            <div class="chat-bubble">
+                How do you distinguish this from simple implantation bleeding? 💡 Implantation bleeding is usually bright red and stops quickly. Threatened abortion bleeding persists differently.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Signs and Symptoms:</strong>
+                <br>• Slight bleeding.
+                <br>• The Os (cervix opening) is closed and not effaced.
+                <br>• Slight uterine contraction.
+                <br>• Slight abdominal discomfort, cramping, and backache.
+                <br>• On speculum examination: cervix is closed, membranes are intact.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Treatment for Threatened Abortion:</strong>
+                <br>First, admit the client to the hospital and reassure her. Assess her general condition (vital signs, history). 🏥
+            </div>
+
+            <div class="chat-bubble">
+                Routine observation should be done every 4 hours.
+                <br><span class="highlight-warn">Important:</span> Do <strong>NO</strong> Vaginal Examinations (VE) and <strong>NO</strong> enemas.
+            </div>
+
+            <div class="chat-bubble">
+                Save all discharges—pads, soiled clothing, linens—for inspection. Run blood tests for Grouping and Cross-matching, Hb, Rh factor, and plasma Human Placenta Lactogen levels. Low lactogen levels indicate a poor prognosis (inevitable abortion).
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Drugs:</strong>
+                <br>💊 Valium 5mg tds.
+                <br>💊 Amylobarbitone sodium (Sodium Amytal) 200mg nocte.
+                <br>💊 Pethidine 50-100mg or Morphine 15mg to relieve the pain of uterine contractions.
+            </div>
+
+            <div class="chat-bubble">
+                Monitor the fetal condition using a Sonicaid or Doptone. Perform a pregnancy test.
+            </div>
+
+            <div class="chat-bubble">
+                Once bleeding has stopped for 3 days, allow the patient to be up and about. Ensure she has a nutritious diet and maintains personal hygiene. 🥗
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Prognosis:</strong> Good news! 70-80% will continue with the pregnancy. 👍
+                <br><em>Note:</em> The outlook is better if the blood turns from bright red to brownish (only 10% will abort). If brown blood turns red, 66% will abort.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Discharge Advice:</strong> Rest, reduce activities, no heavy lifting, and no coitus (sex) for 2-3 weeks. Report any recurrence of bleeding immediately.
+            </div>
+
+            <div class="chat-bubble">
+                At this point, it’s important to consider what happens if the condition worsens. This leads us to <span class="highlight-term">Inevitable Abortion</span>.
+            </div>
+
+            <div class="chat-bubble">
+                As the name suggests, abortion is "inevitable" when bleeding is accompanied by uterine contractions, the bleeding becomes severe, and there is dilatation of the cervix. 🚪 It is impossible for the pregnancy to continue.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Signs & Symptoms:</strong>
+                <br>• Slight or severe vaginal bleeding.
+                <br>• Increased uterine contractions (Pain). 😣
+                <br>• Dilatation of the cervix.
+                <br>• Membranes may rupture or bulge through the Os.
+                <br>• Shock may be present.
+                <br>• Conception products may protrude into the vagina.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Treatment:</strong>
+                <br>Treat as a threatened abortion until the Doctor arrives.
+                <br>If bleeding is severe: Give <strong>0.5mg Ergometrine</strong> or <strong>1ml Syntometrine</strong>. Keep all blood loss for inspection.
+            </div>
+
+            <div class="chat-bubble">
+                Give analgesics: Pethidine 100mg or Morphine 15mg.
+                <br>An Oxytocin drip is given (or Prostaglandin E2 if after 16 weeks).
+                <br>Ultimately, evacuate the uterus under General Anesthesia (G.A.). Blood transfusion may be necessary.
+            </div>
+
+            <div class="chat-bubble">
+                Now, let's look at the difference between Complete and Incomplete Abortion.
+            </div>
+
+            <div class="chat-bubble">
+                <span class="highlight-term">Complete Abortion:</span> This is when the <strong>entire</strong> products of conception are passed. This usually occurs before the 8th week.
+                <br>✅ Bleeding reduces to mere staining.
+                <br>✅ Signs of pregnancy regress.
+            </div>
+
+            <div class="chat-bubble">
+                <span class="highlight-term">Incomplete Abortion:</span> Here, the fetus has been expelled, but parts of the placenta and membranes are <strong>retained</strong> in-utero.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Signs:</strong> Lochia is heavy, bleeding may be profuse, and the Os is partly closed (cervix is patulous). There is sub-involution (uterus doesn't return to normal size).
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Treatment differs by location:</strong>
+            </div>
+
+            <div class="chat-bubble">
+                🚑 <strong>In the District (Field):</strong>
+                <br>Send for medical aid immediately.
+                <br>Give Syntometrine 1ml or Ergometrine 0.5mg (repeat in 5-10 mins if profuse bleeding).
+                <br>Give Pethidine 100mg for pain.
+                <br>Resuscitate if in shock.
+                <br>Set up 5-10 units of Oxytocin in 5% glucose.
+                <br>Accompany the patient to the nearby hospital.
+            </div>
+
+            <div class="chat-bubble">
+                🏥 <strong>In the Hospital:</strong>
+                <br>Give Syntometrine or Ergometrine 0.5mg. Group and cross-match blood. Take a High Vaginal Swab (HVS).
+                <br><strong>Evacuation of the uterus is done.</strong>
+            </div>
+
+            <div class="chat-bubble">
+                If the patient is in <strong>Shock</strong>:
+                <br>Receive into a warm bed, elevate the foot of the bed.
+                <br>Give Ergometrine I.V.
+                <br>Infuse 5% Dextrose with Ringer's Lactate (add Syntocinon 10 units to drip).
+                <br>Observe vital signs: Pulse every 5 mins, BP every 30 mins.
+                <br>Once improved, evacuate under G.A., treat anemia, and give antibiotic coverage. Discharge on the 5th day.
+            </div>
+
+            <div class="chat-bubble">
+                Let's now move on to <span class="highlight-term">Missed Abortion</span>.
+            </div>
+
+            <div class="chat-bubble">
+                This term applies when the fetus is dead and is retained with the placenta in the uterus. Death usually happens before 8 weeks, though the mother may not know. Ultrasound is the diagnostic tool here. 🖥️
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Treatment:</strong>
+                <br>Some obstetricians prefer to leave it for spontaneous expulsion, but this causes anxiety for the mother.
+                <br>Alternatively, Prostaglandin E2 may be given to induce labour with I.V. Oxytocin.
+                <br>Manual Vacuum Aspiration (MVA) may be performed.
+            </div>
+
+            <div class="chat-bubble">
+                <span class="highlight-warn">Risk:</span> Blood coagulation disorders may develop if retained for 6-8 weeks. Plasma fibrinogen must be estimated weekly. If it has been weeks since death, give fresh compatible blood.
+            </div>
+
+            <div class="chat-bubble">
+                Next, we have <span class="highlight-term">Habitual Abortion</span>. 🔄
+            </div>
+
+            <div class="chat-bubble">
+                Abortion is "habitual" if it has occurred spontaneously on at least <strong>three or more consecutive occasions</strong>. The risk for future pregnancies is high. This affects about 1% of pregnancies.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Causes:</strong> Often unknown, but frequently linked to an <strong>Incompetent Cervix</strong>.
+                <br>Local causes include fibroids or displacement of the uterus. Medical conditions include diabetes, nephritis, and tuberculosis.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Treatment:</strong>
+                <br>Early booking and NO coitus. Hospitalization may be imperative.
+                <br><strong>Shirodkar stitch (Cervical Cerclage)</strong> is placed at about the 14th–16th week.
+                <br>Complete bed rest and Ventolin tablets 2-4mg bid or daily.
+            </div>
+
+            <div class="chat-bubble">
+                We also have <span class="highlight-term">Septic Abortion</span>. 🦠
+            </div>
+
+            <div class="chat-bubble">
+                This is the most common complication of induced or incomplete abortion, caused by ascending infection.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Signs:</strong> Anemia, feeling unwell, lower abdominal pain, headache, vomiting, pyrexia (fever) 🤒, rapid pulse, and offensive, profuse lochia. It may cause generalized septicemia or peritonitis.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Treatment:</strong> I.V. antibiotics to start, followed by broad-spectrum antibiotics effective against anaerobic infections.
+            </div>
+
+            <div class="chat-bubble">
+                Finally, let's touch on the concept of a <span class="highlight-term">Blood Mole</span>.
+            </div>
+
+            <div class="chat-bubble">
+                Occasionally, a missed abortion progresses to a Blood Mole. This is a smooth, brownish-red mass containing the fetus and placenta, surrounded by capsular deciduas. It usually forms before the 12th week and is retained for months.
+            </div>
+
+            <div class="chat-bubble">
+                Later, fluid is extracted from the blood, leaving a fleshy, firm, hard mass known as a <span class="highlight-term">Carneous Mole</span>. 🥩 If you look histologically, the fetus might still be found in the center.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Treatment:</strong>
+                <br>Insert Prostaglandin E2 pessaries into the vagina to ripen the cervix, followed by I.V. Oxytocin (dosage adjusted to uterine activity). Give analgesics for pain and observe the mother closely.
+            </div>
+
+            <div class="chat-bubble">
+                Okay, let's now move on to situations where the pregnancy happens in the wrong place. This is known as <span class="highlight-term">Extra-uterine Pregnancy</span>.
+            </div>
+
+            <div class="chat-bubble">
+                When the fertilized ovum embeds <strong>outside</strong> the uterine cavity, it is extra-uterine. It commonly happens in the fallopian tube, abdominal cavity, cervix, and rarely in the ovary.
+            </div>
+
+            <div class="chat-bubble">
+                Let's focus on <span class="highlight-term">Tubal Pregnancy / Ectopic Pregnancy</span>.
+                <br>What causes this? 🤔 It can be due to:
+                <br>🔸 Congenital abnormality of the tube.
+                <br>🔸 Previous infection or surgery on the tube.
+                <br>🔸 Use of an Intrauterine Contraceptive Device (IUCD).
+                <br>🔸 Assisted reproductive techniques.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Physiology:</strong> Here, the blastocyst rapidly erodes the epithelial lining of the fallopian tube and attaches itself to the muscle layer.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Signs & Symptoms:</strong>
+                <br>• History of amenorrhea (missed period).
+                <br>• Mild lower abdominal discomfort or acute abdominal pain. 😣
+                <br>• Occasional sharp, stabbing pain which is localized.
+                <br>• Nausea.
+                <br>• Brownish vaginal discharge.
+                <br>• Dizziness and <strong>shoulder pain</strong>—this is a key sign indicating bleeding into the peritoneal cavity!
+                <br>• Shock may be present.
+            </div>
+
+            <div class="chat-bubble">
+                <em>Note:</em> Other normal signs of pregnancy may be absent. Ultrasound is very helpful for diagnosis here.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Possible Outcomes:</strong>
+                <br>If it occurs near the distal end of the tube, it might result in a Tubal abortion or Tubal mole.
+                <br>If not, it may lead to <strong>Tubal Rupture</strong> (which can be gradual or sudden) or an Abdominal Pregnancy.
+            </div>
+
+            <div class="chat-bubble">
+                Speaking of which, let's look at <span class="highlight-term">Abdominal Pregnancy</span>.
+            </div>
+
+            <div class="chat-bubble">
+                This is a rare condition where the fetus develops outside the uterine cavity following an abortion or rupture. The placenta attaches to neighboring organs.
+            </div>
+
+            <div class="chat-bubble">
+                Sadly, the majority do not survive. If it happens in early pregnancy, the product often gets re-absorbed. However, infection may occur, leading to abscesses, peritonitis, or septicemia. It rarely proceeds to term.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Diagnosis:</strong> On palpation, the lie is abnormal, and fetal parts are felt very readily (too easily).
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Management:</strong> Delivery is by Laparotomy.
+                <br><em>Crucial Point:</em> The placenta may or may not be removed—often, leaving it is safer to avoid massive bleeding. Prophylactic antibiotics are given.
+                <br><strong>The Baby:</strong> May have compression deformities due to oligohydramnios (low amniotic fluid).
+            </div>
+
+            <div class="chat-bubble">
+                Now, let's explore a fascinating but serious condition: <span class="highlight-term">Hydatidiform Mole</span>.
+            </div>
+
+            <div class="chat-bubble">
+                This is a case of gross malformation of the trophoblast. The chorionic villi proliferate and become vesicles which look exactly like a <strong>bunch of English grapes</strong>. 🍇
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Who is at risk?</strong>
+                <br>Risk is higher in women who have had it before (1 in 50), those under age 20, and those above 40 years.
+            </div>
+
+            <div class="chat-bubble">
+                There are 2 types:
+                <br>1. <strong>Complete:</strong> No evidence of embryo, cord, or membrane.
+                <br>2. <strong>Incomplete:</strong> Has evidence of embryo, fetus, or amniotic sac.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Signs & Symptoms:</strong>
+                <br>• Exaggerated pregnancy symptoms by 6–8 weeks.
+                <br>• Bleeding or blood-stained vaginal discharge after a period of amenorrhea.
+                <br>• Slight pink or brownish discharge.
+                <br>• Passage of vesicles per vaginam (diagnostic!).
+                <br>• Anemia.
+                <br>• High Chorionic Gonadotrophic Hormone (CGTH) level.
+                <br>• Pre-eclampsia in early pregnancy.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>On Palpation:</strong> The uterus is larger than dates and feels <strong>doughy or elastic</strong>. There are no fetal parts, no fetal heart tone, and no fetal movement.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Diagnosis:</strong> Ultrasound and increased CGTH levels.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Treatment:</strong>
+                <br>Remove all trophoblastic tissues.
+                <br>Terminate the pregnancy.
+                <br><strong>Follow up for 2 years</strong> until CGTH is negative.
+                <br>Give psychological support. 🧠
+            </div>
+
+            <div class="chat-bubble">
+                After any abortion or complication, care is vital. This brings us to <span class="highlight-term">Post Abortion Care (PAC)</span>.
+            </div>
+
+            <div class="chat-bubble">
+                PAC is an approach to reduce morbidity and mortality from incomplete and unsafe abortions and their complications. It also aims to improve women’s sexual and reproductive health.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>There are 5 Elements of PAC:</strong>
+                <br>1. Treatment of incomplete/unsafe abortion and life-threatening complications.
+                <br>2. Counseling to identify and respond to emotional and physical health needs.
+                <br>3. Contraceptives and family planning to prevent unwanted pregnancy and encourage birth spacing.
+                <br>4. Reproductive health services (provided on-site or via referral).
+                <br>5. Community and service provider partnerships to prevent unsafe abortion and mobilize resources.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Principles Supporting Patients’ Rights in PAC:</strong>
+                <br>❤️ Empathy and respect.
+                <br>🗣️ Positive interaction and communication.
+                <br>🔒 Privacy and confidentiality.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Roles of the Midwife in PAC:</strong>
+                <br>The midwife is the general overseer of <strong>Manual Vacuum Aspiration (MVA)</strong> services.
+                <br>She ensures facilities, equipment, and potable water are available in the MVA room.
+                <br>She ensures the trolley is set and clean.
+                <br>She manages pre and post-procedure care.
+                <br>She assists or carries out the procedure (depending on permission/training) but must have a good grip of it.
+                <br>She ensures sterilization and proper waste disposal (especially sharps) to prevent infection like HIV/AIDS.
+                <br>She keeps records of the procedure. 📝
+            </div>
+
+            <div class="chat-bubble">
+                Since we mentioned it, let's define <span class="highlight-term">Manual Vacuum Aspiration (MVA)</span>.
+            </div>
+
+            <div class="chat-bubble">
+                This is a procedure carried out to evacuate uterine contents in incomplete abortion.
+                <br><strong>Indications:</strong> Threatened/Imminent abortion, Incomplete/Inevitable abortion, Infected or Missed abortion, Hydatidiform mole, and Retained placental products.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Advantages:</strong>
+                <br>✅ Requires only slight dilatation.
+                <br>✅ Scrapes gently.
+                <br>✅ Lower risk of complications and cost.
+                <br>✅ Can be used in low-resource settings.
+                <br>✅ It is a day case (decreased need for hospitalization).
+            </div>
+
+            <div class="chat-bubble">
+                Now, we shift our focus to <span class="highlight-term">Bleeding In Late Pregnancy</span>, also known as <strong>Antepartum Hemorrhage (APH)</strong>.
+            </div>
+
+            <div class="chat-bubble">
+                This is bleeding from the genital tract <strong>after the 24th week</strong> of gestation and before the birth of the baby. It places the life of the mother and unborn child at risk.
+            </div>
+
+            <div class="chat-bubble">
+                Any bleeding of this type is said to be caused by <strong>placental separation</strong> until proven otherwise.
+                <br>There are two main sources:
+                <br>1. <strong>Placental Causes:</strong> Placenta Praevia (Unavoidable hemorrhage) and Abruptio Placenta (Accidental hemorrhage).
+                <br>2. <strong>Non-Placental Causes:</strong> Incidental bleeding from lesions like cervical erosion, polyps, carcinoma, or vaginal lacerations/varicose veins.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Management of Undiagnosed APH:</strong>
+                <br>Whether in the district or hospital, first aid is the same.
+                <br><strong>Hospitalization is imperative</strong>, whether bleeding is slight or severe, as it may recur.
+            </div>
+
+            <div class="chat-bubble">
+                <span class="highlight-warn">CRITICAL RULES:</span>
+                <br>⛔ <strong>No vaginal examination is made.</strong>
+                <br>⛔ <strong>No enema is given.</strong>
+                <br>Save all soiled linens and pads for the Doctor's inspection.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Assessment:</strong>
+                <br>Enquire about the cause (Fall? Coitus? Continuous or intermittent?).
+                <br><strong>Abdominal Examination:</strong> Do this gently! Note pain, tenderness, uterine consistency, malpresentation, high head, and fetal heart rate.
+            </div>
+
+            <div class="chat-bubble">
+                Record name, age, parity, gestation week, blood loss, BP, Pulse, urine output, and drugs administered.
+                <br>Use Ultrasound scanning to locate the placental site.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Treatment by Midwife in the District:</strong>
+                <br>Put the woman to bed on her side and reassure her. Monitor vital signs.
+                <br>Send for medical aid <strong>immediately</strong> and arrange transfer.
+                <br>Give Pethidine 100mg or Morphine 15mg or Omnopon 20mg I.M.
+                <br>Transfer in comfortable transport accompanied by a midwife and relations.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Treatment in the Hospital:</strong>
+                <br>In addition to first aid, take blood for grouping, cross-matching, Hb, Rhesus factor, clotting time, plasma fibrinogen, and syphilis test.
+            </div>
+
+            <div class="chat-bubble">
+                Start I.V. administration of blood, glucose, Ringer's lactate, Oxytocin, and fibrinogen.
+                <br>Give analgesics/sedation (Pethidine 100mg I.M.).
+                <br>Administer Oxygen to help the fetus. 🌬️
+                <br>Monitor vital signs closely (Pulse every 5-15 mins, BP every 15 mins). Check fetal heart every 10-20 mins.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Mild Case Management:</strong>
+                <br>The aim here is to <strong>prolong pregnancy</strong>.
+                <br>Give first aid. Shave the vulva. No enema.
+                <br>Speculum examination is done <strong>only after 48 hours</strong> of no bleeding to rule out cervical causes.
+                <br>She is allowed out of bed after 5 days of no bleeding.
+                <br>Discharge after a week if no complications, with instructions to report bleeding or labour. Give high protein diet.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Severe Case Management:</strong>
+                <br>The aim is to <strong>resuscitate and deliver the baby ASAP</strong>. 🚨
+                <br>Immediate resuscitation is imperative. Do NOT waste time obtaining blood—start I.V. infusion of Dextrose 5% or Ringer's lactate while cross-matching.
+                <br>Transfuse with fresh O-negative blood.
+            </div>
+
+            <div class="chat-bubble">
+                Check fibrinogen and clotting time. Give sedation for apprehension and analgesics for pain.
+                <br>Monitor Fetal Heart Rate every 10-15 mins on cardiograph.
+                <br>Measure abdominal girth to check for concealed bleeding.
+                <br>Further management depends on the patient's condition.
+            </div>
+
+            <!-- NEW CONTENT: Placenta Praevia & Abruptio Placenta -->
+
+            <div class="chat-bubble">
+                Now that we have covered general APH, let's look at the specific types. First up is <span class="highlight-term">Placenta Praevia</span>.
+            </div>
+
+            <div class="chat-bubble">
+                This is when the placenta is <strong>partially or wholly implanted in the lower uterine segment</strong>, either on the anterior or posterior wall.
+                <br><em>Tip:</em> The anterior location is less serious than the posterior.
+            </div>
+
+            <div class="chat-bubble">
+                Bleeding from Placenta Praevia is <span class="highlight-warn">unavoidable and inevitable</span>. Why? Because in the later weeks of pregnancy, the lower uterine segment stretches, tearing the anchoring chorionic villi.
+                <br>Bleeding can be slight or severe, depending on how much it encroaches on the lower segment.
+            </div>
+
+            <div class="chat-bubble">
+                <span class="highlight-warn">Warning:</span> When the placenta lies on the internal Os, bleeding is severe during effacement and dilatation of the cervix. Bleeding may also be precipitated by coitus. This constitutes an obstetric emergency!
+                <br><strong>Incidence:</strong> About 0.5% of all pregnancies, more common in multigravidae.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Signs & Symptoms:</strong>
+                <br>🔹 <strong>Painless</strong> vaginal bleeding (continuous or intermittent, even during sleep).
+                <br>🔹 Occasionally accompanied by uterine contractions.
+                <br>🔹 Increased bleeding.
+                <br>🔹 Malpresentations may be associated (Breech, Transverse, or Oblique lie).
+                <br>🔹 High presentation (Non-engagement of the presenting part).
+                <br>🔹 Unstable lie.
+                <br>🔹 The head may be pushed to one side (Laterally) or anteriorly (Posteriorly), giving the impression of cephalopelvic disproportion.
+            </div>
+
+            <div class="chat-bubble">
+                Placenta Praevia is classified into degrees known as <strong>Types</strong>:
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Type 1:</strong> The majority of the placenta is in the upper segment. Only a tip touches the lower segment. Bleeding is mild. Vaginal delivery is possible. 👍
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Type 2 (Marginal):</strong> The placenta is partially located in the lower segment near the internal Os. A bit touches the Os. Vaginal delivery is possible if anterior. Bleeding is moderate, but fetal hypoxia is common.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Type 3:</strong> The placenta covers the internal Os when closed, but not centrally. It does not cover it completely when the lower segment stretches and dilates up to 6cm.
+                <br>⛔ <strong>Vaginal delivery is not appropriate</strong> because the placenta precedes the fetus.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Type 4:</strong> The placenta lies <strong>centrally</strong> over the internal Os. It covers it completely even at full dilatation.
+                <br>⛔ <span class="highlight-warn">Torrential hemorrhage is very likely.</span> Vaginal delivery should not be considered. <strong>Caesarean Section is essential</strong> to save the life of mother and fetus.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Causes of Placenta Praevia:</strong>
+                <br>• Grande multiparity.
+                <br>• Previous C-Section or previous Placenta Praevia.
+                <br>• Multiple Pregnancy.
+                <br>• Certain fetal abnormalities.
+                <br>• Age (older mothers are more at risk).
+                <br>• Abnormal Placenta (Bipartita and succenturiate placentae).
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Diagnosis:</strong>
+                <br>Commonly manifests at 34-38 weeks.
+                <br><strong>Abdominal Exam:</strong> Difficulty identifying fetal parts. Fundal height and uterine consistency are normal. No tenderness.
+                <br><strong>Fetal Heart:</strong> Usually normal.
+                <br><strong>Vulva Inspection:</strong> Slight or severe bleeding.
+                <br><strong>Signs of Shock:</strong> Rapid respiration, pulse, etc.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Management Objectives:</strong> Control hemorrhage and save the mother and infant's life.
+                <br>Management depends on blood loss, condition, placental location, and gestational age. <strong>Hospitalization is necessary in all cases.</strong>
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Conservative Management:</strong>
+                <br>Used if bleeding is mild and mother/fetus are well.
+                <br>• Bed rest until bleeding stops.
+                <br>• Speculum exam after 24hrs of no bleeding to rule out incidental causes.
+                <br>• Monitor placental function (fetal kick chart) and growth.
+                <br>• Ultrasound at intervals to locate placenta.
+                <br>• Remain on admission till term.
+                <br>• Examination Under Anesthesia (EUA) from 37 weeks, followed by C-Section if a bulge is felt. If not, induce.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Active Management:</strong>
+                <br>C-Section is necessary for: Severe bleeding, Types 3, 4, and 2 (Posterior), bad obstetric history, elderly primip, or Malpresentation.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Emergency Treatment:</strong>
+                <br>Resuscitate. Prepare for EUA and C/S.
+                <br>Do C/S if fetal heart is present regardless of gestational age (in a hospital with preterm care).
+                <br>I.V. infusion of 5% Dextrose saline.
+                <br>Blood transfusion (O-negative).
+                <br>Hysterectomy if bleeding becomes uncontrollable to save the woman's life.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Complications:</strong>
+                <br>• Post Partum Hemorrhage (due to uterine atony).
+                <br>• Maternal shock (hypovolaemia) and death.
+                <br>• Fetal hypoxia (due to separation) and death (5-15%).
+                <br>• Placenta accreta (in up to 15% of cases).
+                <br>• Anesthetic & surgical complications.
+            </div>
+
+            <div class="chat-bubble">
+                Now, let's discuss the second major cause: <span class="highlight-term">Abruptio Placenta</span>.
+            </div>
+
+            <div class="chat-bubble">
+                This bleeding is due to the <strong>premature separation of a normally situated placenta</strong> occurring after 22 weeks of pregnancy. It is sometimes referred to as "Abruption" (to tear asunder) or "Accidental Hemorrhage".
+                <br>It occurs in about 2% of pregnancies and can happen at any stage or during labour.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Causes:</strong>
+                <br>Often unclear (40%), but associated with:
+                <br>• Hypertensive disease in pregnancy.
+                <br>• Sudden reduction in uterine size (polyhydramnios, membrane rupture).
+                <br>• Preterm labour.
+                <br>• Acute emotional state.
+                <br>• Previous history of abruption (recurs in 10-25%).
+                <br>• Trauma (road traffic accident, version, direct blow).
+                <br>• High parity, smoking, poor nutrition, infection.
+            </div>
+
+            <div class="chat-bubble">
+                There are <strong>Types</strong> of Abruptio Placenta:
+            </div>
+
+            <div class="chat-bubble">
+                <strong>1. Revealed Hemorrhage:</strong>
+                <br>Blood escapes from the vagina. This is the commonest type. Bleeding can range from slight to severe. Abdominal pain/tenderness may be present. Delivery should be accomplished within 6 hours to avoid coagulation failure.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>2. Mixed (Combined) Hemorrhage:</strong>
+                <br>Primarily concealed, then becomes revealed. A degree of shock is exhibited which is usually severe compared to the visible bleeding. Associated with coagulation disorders.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>3. Concealed Hemorrhage:</strong>
+                <br>A serious condition with high mortality (55% of maternal deaths). Severe bleeding occurs, but <strong>NO</strong> vaginal bleeding is seen. A large retro-placental clot forms.
+                <br>Signs: Hypovolaemic shock, uterine enlargement, and severe pain.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Signs and Symptoms:</strong>
+                <br>History of hypertension, headache, nausea/vomiting, epigastric pain, or trauma.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Mild Case:</strong> General condition is fair. Pain on one side. Vital signs may be normal, BP may be raised.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Severe Case:</strong>
+                <br>• <strong>Shock:</strong> BP below 90/60.
+                <br>• Severe abdominal pain and anxiety.
+                <br>• Uterus is tender to touch (woody hard).
+                <br>• Fetal heart may be absent.
+                <br>• Pulse is rapid and thready.
+                <br>• Signs of pre-eclampsia (pitted oedema).
+                <br>• Urine is scanty.
+                <br><span class="highlight-warn">Important:</span> The amount of visible bleeding is NOT a guide to the severity of the hemorrhage.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Management - Mild:</strong>
+                <br>Admit and treat as undiagnosed APH.
+                <br>Set up I.V. infusion Dextrose 5%.
+                <br>Set up Syntocinon to induce labour.
+                <br>Artificial Rupture of Membranes (ARM) is done if over 37 weeks.
+                <br>Observe vital signs, blood loss, and pallor.
+                <br>Vaginal delivery is contemplated.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Management - Severe:</strong>
+                <br>Routine blood investigation (Plasma fibrinogen, clotting time). Use Fi-test if lab is unavailable.
+                <br>Give Pethidine 100mg or Morphine 15mg for pain.
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Blood Transfusion:</strong> Give at least 2 litres of fresh blood rapidly within 1hr.
+                <br>Give Fibrinogen 4-6g I.V. followed by 1g every half hour until clotting is normal.
+            </div>
+
+            <div class="chat-bubble">
+                Monitor renal secretion (at least 30mls/hr). Record fluid intake.
+                <br><strong>When clotting defect is controlled:</strong> Perform Caesarean Section.
+                <br>Record weight of retro-placental clot.
+                <br>EUA is done in theatre. Rupture membranes to reduce pressure and induce labour. Start Oxytocin.
+            </div>
+
+            <div class="chat-bubble">
+                Vigilant observation of vital signs and fetal heart. Usually, labour is rapid.
+                <br>To prevent PPH, deliver placenta by controlled cord traction. Examine for clots.
+                <br>Prepare to resuscitate an asphyxiated baby (have a pediatrician around).
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Post Natal Care:</strong>
+                <br>Observe carefully for <strong>Acute Renal Failure</strong>.
+                <br>Restrict fluid intake to 1000mls daily.
+                <br>Low protein, low sodium/potassium diet. Estimate blood urea.
+                <br>Report signs of Oliguria (less than 500mls daily).
+                <br>Treat anaemia (transfusion or haematinics).
+            </div>
+
+            <div class="chat-bubble">
+                <strong>Complications:</strong>
+                <br>• Disseminated Intravascular Coagulation (DIC).
+                <br>• PPH (due to Couvelaire uterus or DIC).
+                <br>• Renal failure (hypovolaemia).
+                <br>• Pituitary necrosis (Sheehan's syndrome) from prolonged hypotension.
+                <br>• Increased infant mortality (50-80%).
+            </div>
+
+            <div class="chat-bubble">
+                That concludes Part 1 of Obstetric Emergencies! You've done great following along. 🌟
+            </div>
+
+            <!-- VIP Section (Continuous) -->
+            <div class="chat-bubble vip-container visible">
+                <p>Join our <strong>VIP</strong> if you're yet to, for more study materials and other bonuses (worth #115,000).</p>
+                <p>For more details click below 👇</p>
+                
+                <a href="https://tinyurl.com/2dbtvx2b" class="vip-btn" target="_blank">
+                    click Here
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // --- Scroll Progress Bar Logic ---
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+
+        // --- Text Reveal Animation (Intersection Observer) ---
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        // Optional: Stop observing once visible to save resources
+                        // observer.unobserve(entry.target); 
+                    }
+                });
+            }, observerOptions);
+
+            const elements = document.querySelectorAll('.chat-bubble');
+            elements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+          </html>
